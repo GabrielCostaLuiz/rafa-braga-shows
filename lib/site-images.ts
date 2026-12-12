@@ -3,7 +3,7 @@ import type { Document } from "mongodb";
 
 export const SITE_IMAGE_DEFAULTS = {
   "services.samba": "/services/samba-show.jpeg",
-  "services.festas": "/services/festa.jpeg",
+  "services.festas": "/services/eventos.jpeg",
   "services.repertorio": "/services/repertorio.png",
   "services.corporativo": "/services/corporativo.png",
   "about.rafa": "/rafa-braga.jpeg",
