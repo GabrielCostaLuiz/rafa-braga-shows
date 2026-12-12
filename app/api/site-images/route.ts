@@ -22,6 +22,10 @@ const updateSchema = z.object({
 });
 
 export async function GET() {
+  if (!process.env.DATABASE_URL || !process.env.MONGODB_DB) {
+    return NextResponse.json(SITE_IMAGE_DEFAULTS);
+  }
+
   try {
     const images: Record<string, string> = { ...SITE_IMAGE_DEFAULTS };
     const collection = await getCollection<SiteImageDocument>("site-images");

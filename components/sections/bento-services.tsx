@@ -27,7 +27,7 @@ const services: BentoItem[] = [
     title: 'Festas & Eventos',
     description:
       'Trilha sonora personalizada para aniversários e celebrações. Transformamos seu momento em uma experiência memorável.',
-    image: '/services/eventos.jpeg',
+    image: '/services/festa.jpeg',
     imageKey: 'services.festas',
     gridClass: 'md:col-span-1 md:row-span-1',
   },
@@ -43,7 +43,7 @@ const services: BentoItem[] = [
     title: 'Eventos Corporativos',
     description:
       'Profissionalismo e descontração para confraternizações, convenções e festas empresariais.',
-    image: '/services/corporativo.png',
+    image: '/services/eventos.jpeg',
     imageKey: 'services.corporativo',
     gridClass: 'md:col-span-1 md:row-span-1',
   },

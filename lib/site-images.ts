@@ -3,9 +3,9 @@ import type { Document } from "mongodb";
 
 export const SITE_IMAGE_DEFAULTS = {
   "services.samba": "/services/samba-show.jpeg",
-  "services.festas": "/services/eventos.jpeg",
+  "services.festas": "/services/festa.jpeg",
   "services.repertorio": "/services/repertorio.png",
-  "services.corporativo": "/services/corporativo.png",
+  "services.corporativo": "/services/eventos.jpeg",
   "about.rafa": "/rafa-braga.jpeg",
 } as const;
 
@@ -20,6 +20,8 @@ interface SiteImageDocument extends Document {
 
 export async function getSiteImages(): Promise<SiteImages> {
   const images: SiteImages = { ...SITE_IMAGE_DEFAULTS };
+
+  if (!process.env.DATABASE_URL || !process.env.MONGODB_DB) return images;
 
   try {
     const collection = await getCollection<SiteImageDocument>("site-images");
