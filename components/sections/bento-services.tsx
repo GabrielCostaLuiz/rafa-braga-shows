@@ -3,11 +3,13 @@
 import { motion } from 'motion/react';
 import Image from 'next/image';
 import { RAFA_BRAGA_DATA } from '@/lib/constants';
+import type { SiteImages } from '@/lib/site-images';
 
 interface BentoItem {
   title: string;
   description: string;
   image: string;
+  imageKey: keyof SiteImages;
   gridClass: string;
   cta?: string;
 }
@@ -17,14 +19,16 @@ const services: BentoItem[] = [
     title: 'Samba & Pagode ao Vivo',
     description:
       'O melhor do samba e pagode com a energia e carisma únicos do Rafa Braga. Shows completos com banda, repertório personalizado e muita interação com o público.',
-    image: '/services/samba-show.png',
+    image: '/services/samba-show.jpeg',
+    imageKey: 'services.samba',
     gridClass: 'md:col-span-2 md:row-span-2',
   },
   {
     title: 'Festas & Eventos',
     description:
       'Trilha sonora personalizada para aniversários e celebrações. Transformamos seu momento em uma experiência memorável.',
-    image: '/services/casamento.png',
+    image: '/services/festa.jpeg',
+    imageKey: 'services.festas',
     gridClass: 'md:col-span-1 md:row-span-1',
   },
 {
@@ -32,6 +36,7 @@ const services: BentoItem[] = [
   description:
     'Do samba raiz aos sucessos atuais. Uma seleção musical estratégica feita para manter a pista cheia do início ao fim.',
   image: '/services/repertorio.png',
+  imageKey: 'services.repertorio',
   gridClass: 'md:col-span-1 md:row-span-1',
 },
   {
@@ -39,13 +44,14 @@ const services: BentoItem[] = [
     description:
       'Profissionalismo e descontração para confraternizações, convenções e festas empresariais.',
     image: '/services/corporativo.png',
+    imageKey: 'services.corporativo',
     gridClass: 'md:col-span-1 md:row-span-1',
   },
 ];
 
 const stats = RAFA_BRAGA_DATA.stats.slice(4, 8);
 
-function BentoCard({ item, index }: { item: BentoItem; index: number }) {
+function BentoCard({ item, index, images }: { item: BentoItem; index: number; images: SiteImages }) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 40 }}
@@ -56,7 +62,7 @@ function BentoCard({ item, index }: { item: BentoItem; index: number }) {
     >
       {/* Imagem de fundo */}
       <Image
-        src={item.image}
+        src={images[item.imageKey] || item.image}
         alt={`Serviço de ${item.title} - Rafa Braga`}
         fill
         sizes="(max-width: 768px) 95vw, (max-width: 1200px) 50vw, 600px"
@@ -123,7 +129,7 @@ function StatsBlock() {
 
 import SectionHeader from '@/components/section-header';
 
-export default function BentoServices() {
+export default function BentoServices({ images }: { images: SiteImages }) {
   return (
     <section className="relative py-24 px-6 md:px-20" id="o-que-faco">
       
@@ -138,7 +144,7 @@ export default function BentoServices() {
       {/* Bento Grid */}
       <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-4  md:auto-rows-[250px] mb-12">
         {services.map((item, i) => (
-          <BentoCard key={i} item={item} index={i} />
+          <BentoCard key={i} item={item} index={i} images={images} />
         ))}
         <StatsBlock />
       </div>

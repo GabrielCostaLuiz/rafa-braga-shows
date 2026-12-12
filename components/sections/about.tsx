@@ -6,9 +6,8 @@ import { useRef } from 'react';
 import SectionHeader from '@/components/section-header';
 import { RAFA_BRAGA_DATA } from '@/lib/constants';
 
-export default function About() {
+export default function About({ image }: { image?: string }) {
   const sectionRef = useRef<HTMLElement>(null);
-  const imageRef = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -17,8 +16,6 @@ export default function About() {
 
   const imageY = useTransform(scrollYProgress, [0, 1], ['-6%', '6%']);
   const imageScale = useTransform(scrollYProgress, [0, 0.5, 1], [1.08, 1.0, 1.08]);
-
-  const waLink = `https://wa.me/${RAFA_BRAGA_DATA.whatsapp.number}?text=${encodeURIComponent(RAFA_BRAGA_DATA.whatsapp.message)}`;
 
   return (
     <section
@@ -70,7 +67,6 @@ export default function About() {
 
         {/* ── Col 2: Photo ── */}
         <motion.div
-          ref={imageRef}
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -83,7 +79,7 @@ export default function About() {
           <div className="relative w-full h-[480px] md:h-[620px] rounded-[22px] overflow-hidden shadow-[0_32px_80px_rgba(0,0,0,0.6)] ring-1 ring-white/10 z-10">
             <motion.div style={{ y: imageY, scale: imageScale }} className="absolute inset-0">
               <Image
-                src="/rafa-braga.jpeg"
+                src={image || "/rafa-braga.jpeg"}
                 alt="Rafa Braga - Cantor de Samba e Pagode"
                 fill
                 sizes="(max-width: 768px) 90vw, 400px"

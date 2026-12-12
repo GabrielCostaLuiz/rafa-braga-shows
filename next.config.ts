@@ -27,7 +27,7 @@ const securityHeaders = [
     default-src 'self';
     script-src 'self' 'unsafe-inline' 'unsafe-eval' *.vercel-scripts.com https://embed-cdn.spotifycdn.com https://open.spotify.com;
     style-src 'self' 'unsafe-inline' fonts.googleapis.com;
-    img-src 'self' blob: data: images.unsplash.com res.cloudinary.com https://i.scdn.co https://*.spotifycdn.com https://*.scdn.co;
+    img-src 'self' blob: data: images.unsplash.com res.cloudinary.com https://*.ufs.sh https://i.scdn.co https://*.spotifycdn.com https://*.scdn.co;
     font-src 'self' fonts.gstatic.com data:;
     connect-src 'self' *.vercel.app viacep.com.br https://*.spotify.com;
     media-src 'self' blob: data: https://*.spotifycdn.com;
@@ -45,6 +45,9 @@ const corsHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  images: {
+    remotePatterns: [{ protocol: 'https', hostname: '**.ufs.sh' }],
+  },
   async headers() {
     return [
       {

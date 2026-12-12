@@ -1,5 +1,9 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Upload de imagens
+
+Configure `UPLOADTHING_TOKEN` no ambiente do servidor para habilitar o endpoint `/api/uploadthing`. As URLs atuais das cinco fotos editáveis são salvas na coleção MongoDB `site-images`; sem registros, o site usa as imagens locais padrão. Consulte `.env.example` para os nomes das variáveis.
+
 ## Getting Started
 
 First, run the development server:

@@ -10,11 +10,13 @@ import { AudioProvider } from "@/context/audio-context";
 import LogoLoop from "@/components/logo-loop";
 import FloatingAudioPlayer from "@/components/floating-audio-player";
 import Footer from "@/components/footer";
+import { getSiteImages } from "@/lib/site-images";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 export default async function Home() {
+  const siteImages = await getSiteImages();
   
   const logos = [
     {
@@ -99,12 +101,12 @@ export default async function Home() {
           <Agenda />
 
           {/* Seção Bento Grid — O que eu faço */}
-          <BentoServices />
+          <BentoServices images={siteImages} />
 
           {/* Seção do Spotify */}
           <SpotifySection />
 
-          <About />
+          <About image={siteImages["about.rafa"]} />
 
           <Contact/>
         
